@@ -49,3 +49,6 @@ C:\Users\Bertie\.vscode\code\xboxhelper\src\XboxHelper.Service\obj\Debug\net10.0
 C:\Users\Bertie\.vscode\code\xboxhelper\src\XboxHelper.Service\obj\Debug\net10.0-windows\XboxHelper.Service.pdb
 C:\Users\Bertie\.vscode\code\xboxhelper\src\XboxHelper.Service\obj\Debug\net10.0-windows\XboxHelper.Service.genruntimeconfig.cache
 C:\Users\Bertie\.vscode\code\xboxhelper\src\XboxHelper.Service\obj\Debug\net10.0-windows\ref\XboxHelper.Service.dll
+C:\Users\Bertie\.vscode\code\xboxhelper\src\XboxHelper.Service\bin\Debug\net10.0-windows\UIAutomationClient.dll
+C:\Users\Bertie\.vscode\code\xboxhelper\src\XboxHelper.Service\bin\Debug\net10.0-windows\UIAutomationTypes.dll
+C:\Users\Bertie\.vscode\code\xboxhelper\src\XboxHelper.Service\obj\Debug\net10.0-windows\XboxHelper.Service.sourcelink.json

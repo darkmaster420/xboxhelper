@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using System.Runtime.InteropServices;
 using XboxHelper.Service.Controller;
 using XboxHelper.Service.Focus;
 using XboxHelper.Service.Keyboard;
@@ -17,6 +18,7 @@ public sealed class ControllerServiceWorker(
     private bool? _lastControllerConnected;
     private bool _lastEditableFocused;
     private string? _lastEditableSignature;
+    private DateTimeOffset _lastKeyboardRequestAt = DateTimeOffset.MinValue;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -44,13 +46,18 @@ public sealed class ControllerServiceWorker(
                 var isNewEditableSelection = focusState.IsEditableFieldFocused &&
                                              (!_lastEditableFocused ||
                                               !string.Equals(_lastEditableSignature, currentSignature, StringComparison.Ordinal));
+                var shouldReopenHiddenKeyboard = focusState.IsEditableFieldFocused &&
+                                                 !isNewEditableSelection &&
+                                                 !IsTouchKeyboardVisible() &&
+                                                 (DateTimeOffset.UtcNow - _lastKeyboardRequestAt) >= TimeSpan.FromMilliseconds(1200);
 
-                if (isNewEditableSelection)
+                if (isNewEditableSelection || shouldReopenHiddenKeyboard)
                 {
                     await keyboardLauncher.EnsureKeyboardVisibleAsync(
                         focusState,
                         options.KeyboardTriggerPolicy,
                         stoppingToken);
+                    _lastKeyboardRequestAt = DateTimeOffset.UtcNow;
                 }
 
                 _lastEditableFocused = focusState.IsEditableFieldFocused;
@@ -106,4 +113,17 @@ public sealed class ControllerServiceWorker(
         _lastEditableFocused = false;
         _lastEditableSignature = null;
     }
+
+    private static bool IsTouchKeyboardVisible()
+    {
+        var handle = FindWindow("IPTip_Main_Window", null);
+        return handle != IntPtr.Zero && IsWindowVisible(handle);
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr FindWindow(string? lpClassName, string? lpWindowName);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool IsWindowVisible(IntPtr hWnd);
 }
