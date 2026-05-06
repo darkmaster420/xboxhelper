@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "hZqjEQ0oCmo=",
+  "dgSpecHash": "WLiRval6dCU=",
   "success": true,
   "projectFilePath": "C:\\Users\\Bertie\\.vscode\\code\\xboxhelper\\src\\XboxHelper.Service\\XboxHelper.Service.csproj",
   "expectedPackageFiles": [
@@ -32,7 +32,6 @@
     "C:\\Users\\Bertie\\.nuget\\packages\\microsoft.extensions.options\\10.0.7\\microsoft.extensions.options.10.0.7.nupkg.sha512",
     "C:\\Users\\Bertie\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\10.0.7\\microsoft.extensions.options.configurationextensions.10.0.7.nupkg.sha512",
     "C:\\Users\\Bertie\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.7\\microsoft.extensions.primitives.10.0.7.nupkg.sha512",
-    "C:\\Users\\Bertie\\.nuget\\packages\\microsoft.net.illink.tasks\\10.0.7\\microsoft.net.illink.tasks.10.0.7.nupkg.sha512",
     "C:\\Users\\Bertie\\.nuget\\packages\\system.diagnostics.eventlog\\10.0.7\\system.diagnostics.eventlog.10.0.7.nupkg.sha512",
     "C:\\Users\\Bertie\\.nuget\\packages\\system.serviceprocess.servicecontroller\\10.0.7\\system.serviceprocess.servicecontroller.10.0.7.nupkg.sha512",
     "C:\\Users\\Bertie\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\10.0.7\\microsoft.netcore.app.runtime.win-x64.10.0.7.nupkg.sha512",

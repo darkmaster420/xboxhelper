@@ -12,18 +12,25 @@ dotnet run --project src/XboxHelper.Service
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\package-release.ps1
-powershell -ExecutionPolicy Bypass -File .\dist\package\install-service.ps1
+.\dist\package\XboxHelper.Service.exe --install-service
 ```
 
 - Run installer in an elevated (Administrator) PowerShell window.
-- Installed service files are placed in `C:\Program Files\XboxHelper\current`.
-- Re-running install performs an in-place service update.
+- Service points to the exact `XboxHelper.Service.exe` path you run the install command from.
+- Re-running install updates the registered binary path and restarts cleanly.
 
 ## Uninstall service
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\uninstall-service.ps1 -RemoveFiles
+.\dist\package\XboxHelper.Service.exe --uninstall-service
 ```
+
+## EXE Service Commands
+
+- `--install-service` installs/updates and starts the Windows service.
+- `--uninstall-service` stops and removes the Windows service.
+- `--start-service` starts the service.
+- `--stop-service` stops the service.
 
 ## Current Behavior
 
