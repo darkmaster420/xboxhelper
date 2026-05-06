@@ -1,0 +1,4 @@
+C:\Users\Bertie\.vscode\code\xboxhelper\dist\package\appsettings.Development.json
+C:\Users\Bertie\.vscode\code\xboxhelper\dist\package\appsettings.json
+C:\Users\Bertie\.vscode\code\xboxhelper\dist\package\XboxHelper.Service.pdb
+C:\Users\Bertie\.vscode\code\xboxhelper\dist\package\XboxHelper.Service.exe

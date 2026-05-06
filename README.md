@@ -8,17 +8,21 @@ Background Windows service skeleton for gamepad-first desktop text-input workflo
 dotnet run --project src/XboxHelper.Service
 ```
 
-## Publish and install as Windows service
+## Production packaging and install
 
 ```powershell
-dotnet publish src/XboxHelper.Service -c Release -o .\publish
-powershell -ExecutionPolicy Bypass -File .\scripts\install-service.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\package-release.ps1
+powershell -ExecutionPolicy Bypass -File .\dist\package\install-service.ps1
 ```
+
+- Run installer in an elevated (Administrator) PowerShell window.
+- Installed service files are placed in `C:\Program Files\XboxHelper\current`.
+- Re-running install performs an in-place service update.
 
 ## Uninstall service
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\uninstall-service.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\uninstall-service.ps1 -RemoveFiles
 ```
 
 ## Current Behavior

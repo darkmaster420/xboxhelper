@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("XboxHelper.Service")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de332fa057abe4abcee766704298e412fe4e32eb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e69e0009ed06d4425383a45aa1239f332a34701e")]
 [assembly: System.Reflection.AssemblyProductAttribute("XboxHelper.Service")]
 [assembly: System.Reflection.AssemblyTitleAttribute("XboxHelper.Service")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
