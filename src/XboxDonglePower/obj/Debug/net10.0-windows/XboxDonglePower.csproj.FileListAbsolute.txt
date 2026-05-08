@@ -1,0 +1,15 @@
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\bin\Debug\net10.0-windows\XboxDonglePower.exe
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\bin\Debug\net10.0-windows\XboxDonglePower.deps.json
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\bin\Debug\net10.0-windows\XboxDonglePower.runtimeconfig.json
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\bin\Debug\net10.0-windows\XboxDonglePower.dll
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\bin\Debug\net10.0-windows\XboxDonglePower.pdb
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.AssemblyInfoInputs.cache
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.AssemblyInfo.cs
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.csproj.CoreCompileInputs.cache
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.sourcelink.json
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.dll
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\refint\XboxDonglePower.dll
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.pdb
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\XboxDonglePower.genruntimeconfig.cache
+c:\Users\Bertie\.vscode\code\xboxhelper\src\XboxDonglePower\obj\Debug\net10.0-windows\ref\XboxDonglePower.dll
