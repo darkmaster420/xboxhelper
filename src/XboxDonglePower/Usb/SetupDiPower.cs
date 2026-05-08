@@ -7,8 +7,8 @@ namespace XboxDonglePower.Usb;
 /// <summary>
 /// Disables USB power-saving for the Xbox Wireless Adapter for Windows:
 /// - Device Parameters registry DWORDs (SetupDi) on the dongle and, by default, USB parents (root hub, etc.).
-/// - Driver software key (DIREG_DRV) <c>PnPCapabilities = 24</c> on the dongle (NDIS “turn off device to save power” — see Microsoft KB network adapter power article).
-/// - Power plans (powercfg): USB selective suspend → Disabled; optional PCI Express Link State → Off.
+/// - Driver software key (DIREG_DRV) <c>PnPCapabilities = 24</c> on the dongle and on PCI ancestors (USB xHCI host controller).
+/// - Machine-wide USB service registry (<c>HKLM\...\Services\USB*</c> <c>DisableSelectiveSuspend</c>), when elevated.
 /// </summary>
 public static class SetupDiPower
 {
@@ -39,6 +39,11 @@ public static class SetupDiPower
     public static bool IsAdministrator()
     {
         using var identity = WindowsIdentity.GetCurrent();
+        if (identity.IsSystem)
+        {
+            return true;
+        }
+
         var principal = new WindowsPrincipal(identity);
         return principal.IsInRole(WindowsBuiltInRole.Administrator);
     }
@@ -90,7 +95,8 @@ public static class SetupDiPower
         bool skipPowerPlan,
         bool skipAncestors,
         bool allPowerPlans,
-        bool pciAspmOff)
+        bool pciAspmOff,
+        bool skipGlobalUsbRegistry)
     {
         if (!dryRun && !IsAdministrator())
         {
@@ -188,6 +194,22 @@ public static class SetupDiPower
                 {
                     PowerPlanUsb.ApplyUsbAndOptionalPciTweaks(verbose, allPowerPlans, pciAspmOff);
                 }
+            }
+
+            if (skipGlobalUsbRegistry)
+            {
+                if (dryRun)
+                {
+                    Console.WriteLine("(dry-run) Skipping machine-wide HKLM\\…\\Services\\USB* registry (--skip-global-usb).");
+                }
+            }
+            else if (dryRun)
+            {
+                UsbGlobalServiceRegistry.Apply(dryRun: true, verbose);
+            }
+            else if (IsAdministrator())
+            {
+                UsbGlobalServiceRegistry.Apply(dryRun: false, verbose);
             }
 
             return 0;
@@ -290,6 +312,12 @@ public static class SetupDiPower
 
             var usbNode = instanceId.Contains("USB\\", StringComparison.OrdinalIgnoreCase);
             nodesUpdated += ApplyDeviceParametersPower(devInfo, ref current, instanceId, usbNode, dryRun);
+            if (instanceId.StartsWith("PCI\\", StringComparison.OrdinalIgnoreCase))
+            {
+                // USB xHCI is a PCI device. Match Device Manager: disable OS power-off on the host controller
+                // (in addition to USB hubs); helps some AM5/AM4 desktops after S3 resume.
+                nodesUpdated += ApplyDriverKeyPnpCapabilitiesForNic(devInfo, ref current, instanceId, dryRun, verbose);
+            }
 
             if (skipAncestors)
             {
@@ -373,7 +401,9 @@ public static class SetupDiPower
         bool setDisableSelectiveSuspend,
         bool dryRun)
     {
-        var extra = setDisableSelectiveSuspend ? ", DisableSelectiveSuspend = 1" : string.Empty;
+        var extra = setDisableSelectiveSuspend
+            ? ", DisableSelectiveSuspend = 1, DeviceIdleEnabled = 0"
+            : string.Empty;
         if (dryRun)
         {
             Console.WriteLine($"  (dry-run) [{instanceId}] would set {string.Join(", ", DevicePowerDwordZeros)} = 0{extra}");
@@ -417,6 +447,17 @@ public static class SetupDiPower
                 else
                 {
                     Console.WriteLine($"  [{instanceId}] Set DisableSelectiveSuspend = 1");
+                    writesOk++;
+                }
+
+                var idleResult = RegSetValueEx(key, "DeviceIdleEnabled", 0, RegDword, ref zero, sizeof(int));
+                if (idleResult != 0)
+                {
+                    Console.Error.WriteLine($"  [{instanceId}] RegSetValueEx DeviceIdleEnabled failed: {idleResult}");
+                }
+                else
+                {
+                    Console.WriteLine($"  [{instanceId}] Set DeviceIdleEnabled = 0");
                     writesOk++;
                 }
             }

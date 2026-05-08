@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("XboxDonglePower")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+28d8eb121f7beec4c05ab981514b99e996fe5231")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b8d3ae55ca4521b2f78d8655e5f4d85be0eed390")]
 [assembly: System.Reflection.AssemblyProductAttribute("XboxDonglePower")]
 [assembly: System.Reflection.AssemblyTitleAttribute("XboxDonglePower")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

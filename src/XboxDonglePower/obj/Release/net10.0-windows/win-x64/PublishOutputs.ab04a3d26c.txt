@@ -1,0 +1,2 @@
+C:\Users\Bertie\.vscode\code\xboxhelper\dist\release\win-x64\appsettings.json
+C:\Users\Bertie\.vscode\code\xboxhelper\dist\release\win-x64\XboxDonglePower.exe

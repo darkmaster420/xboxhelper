@@ -9,24 +9,32 @@ namespace XboxDonglePower.Usb;
 public static class PnpUtilRestart
 {
     /// <returns>0 success, 2 not elevated (when applying), 3 no matching devices, 1 pnputil failure.</returns>
-    public static int RestartMatchedAdapters(IReadOnlyList<string> instanceIds, bool dryRun, bool verbose)
+    public static int RestartMatchedAdapters(
+        IReadOnlyList<string> instanceIds,
+        bool dryRun,
+        bool verbose,
+        Action<string>? logInfo = null,
+        Action<string>? logError = null)
     {
+        logInfo ??= Console.WriteLine;
+        logError ??= s => Console.Error.WriteLine(s);
+
         if (instanceIds.Count == 0)
         {
-            Console.Error.WriteLine("No Xbox Wireless Adapter device instance was found (is the dongle plugged in?).");
+            logError("No Xbox Wireless Adapter device instance was found (is the dongle plugged in?).");
             return 3;
         }
 
         if (!dryRun && !SetupDiPower.IsAdministrator())
         {
-            Console.Error.WriteLine("Restarting devices requires Administrator — use an elevated shell.");
+            logError("Restarting devices requires Administrator — use an elevated shell.");
             return 2;
         }
 
         var pnputil = Path.Combine(Environment.SystemDirectory, "pnputil.exe");
         if (!File.Exists(pnputil))
         {
-            Console.Error.WriteLine($"pnputil.exe not found under {Environment.SystemDirectory}.");
+            logError($"pnputil.exe not found under {Environment.SystemDirectory}.");
             return 1;
         }
 
@@ -35,31 +43,33 @@ public static class PnpUtilRestart
         {
             if (dryRun)
             {
-                Console.WriteLine($"(dry-run) Would run: pnputil /restart-device \"{id}\"");
+                logInfo($"(dry-run) Would run: pnputil /restart-device \"{id}\"");
                 continue;
             }
 
-            Console.WriteLine($"Restarting PnP stack: {id}");
-            var exit = RunPnputil(verbose, pnputil, "/restart-device", id);
+            logInfo($"Restarting PnP stack: {id}");
+            var exit = RunPnputil(verbose, logInfo, logError, pnputil, "/restart-device", id);
             if (exit != 0)
             {
-                Console.Error.WriteLine($"pnputil exited with code {exit} for \"{id}\".");
+                logError($"pnputil exited with code {exit} for \"{id}\".");
                 anyFailed = true;
             }
         }
 
         if (!dryRun && !anyFailed)
         {
-            Console.WriteLine("Device restart finished. Re-pair or wake your controller if it does not reconnect.");
+            logInfo("Device restart finished. Re-pair or wake your controller if it does not reconnect.");
         }
 
         return anyFailed ? 1 : 0;
     }
 
-    private static int RunPnputil(bool verbose, string pnputil, params string[] args)
+    private static int RunPnputil(bool verbose, Action<string>? logInfo, Action<string>? logError, string pnputil, params string[] args)
     {
         try
         {
+            logInfo ??= Console.WriteLine;
+            logError ??= s => Console.Error.WriteLine(s);
             var psi = new ProcessStartInfo
             {
                 FileName = pnputil,
@@ -82,18 +92,18 @@ public static class PnpUtilRestart
 
             if (verbose && (stdout.Length > 0 || stderr.Length > 0))
             {
-                Console.WriteLine($"pnputil {string.Join(' ', args)} → {p.ExitCode}\n{stdout}{stderr}");
+                logInfo?.Invoke($"pnputil {string.Join(' ', args)} → {p.ExitCode}\n{stdout}{stderr}");
             }
             else if (!verbose && p.ExitCode != 0 && stderr.Length > 0)
             {
-                Console.Error.WriteLine(stderr.TrimEnd());
+                logError?.Invoke(stderr.TrimEnd());
             }
 
             return p.ExitCode;
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"pnputil failed: {ex.Message}");
+            (logError ?? (s => Console.Error.WriteLine(s)))($"pnputil failed: {ex.Message}");
             return -1;
         }
     }
