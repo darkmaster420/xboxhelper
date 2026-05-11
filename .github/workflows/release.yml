@@ -1,0 +1,38 @@
+# Build win-x64 self-contained UsbPowerPlan.exe and attach it to the published GitHub Release.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish (win-x64, single-file, self-contained)
+        run: >
+          dotnet publish src/UsbPowerPlan/UsbPowerPlan.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:EnableCompressionInSingleFile=true
+          -o "${{ github.workspace }}/artifacts"
+
+      - name: Upload exe to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/UsbPowerPlan.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
